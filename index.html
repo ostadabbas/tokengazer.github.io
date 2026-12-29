@@ -68,7 +68,26 @@
     margin: 0 auto 26px;
     max-width: 900px;
   }
-  h1.title .name { color: var(--accent); }
+  h1.title .name {
+    color: transparent;
+    font-weight: 800;
+    background-image: url("assets/title_tokens_0.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: tg-gaze 4.8s steps(1, end) infinite;
+  }
+  @keyframes tg-gaze {
+    0% { background-image: url("assets/title_tokens_0.png"); }
+    33.33% { background-image: url("assets/title_tokens_1.png"); }
+    66.66% { background-image: url("assets/title_tokens_2.png"); }
+  }
+  @media (prefers-reduced-motion: reduce) { h1.title .name { animation: none; } }
+  @supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+    h1.title .name { color: var(--text); -webkit-text-fill-color: currentColor; background: none; }
+  }
   .authors {
     font-size: 1.12rem;
     margin: 0 auto 8px;
