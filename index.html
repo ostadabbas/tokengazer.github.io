@@ -71,18 +71,27 @@
   h1.title .name {
     color: transparent;
     font-weight: 800;
-    background-image: url("assets/title_tokens_g0.png");
-    background-size: 100% 100%;
+    background-image: url("assets/title_tokens_sprite.png");
+    background-size: 100% 300%;
+    background-position: 0 0;
     background-repeat: no-repeat;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: tg-gaze 4.8s steps(1, end) infinite;
+    -webkit-animation: tg-gaze 4.8s step-end infinite;
+    animation: tg-gaze 4.8s step-end infinite;
+  }
+  @-webkit-keyframes tg-gaze {
+    0% { background-position: 0 0; }
+    33.33% { background-position: 0 50%; }
+    66.66% { background-position: 0 100%; }
+    100% { background-position: 0 100%; }
   }
   @keyframes tg-gaze {
-    0% { background-image: url("assets/title_tokens_g0.png"); }
-    33.33% { background-image: url("assets/title_tokens_g1.png"); }
-    66.66% { background-image: url("assets/title_tokens_g2.png"); }
+    0% { background-position: 0 0; }
+    33.33% { background-position: 0 50%; }
+    66.66% { background-position: 0 100%; }
+    100% { background-position: 0 100%; }
   }
   @media (prefers-reduced-motion: reduce) { h1.title .name { animation: none; } }
   @supports not ((background-clip: text) or (-webkit-background-clip: text)) {
@@ -221,8 +230,14 @@
   .pipe-wrap { border: 1px solid var(--border); border-radius: 10px; background: #fff; padding: 8px 6px 2px; }
   .pipe-anim { display: block; width: 100%; height: auto; }
   .pipe-static { display: none; }
-  @media (max-width: 720px), (prefers-reduced-motion: reduce) {
-    .pipe-wrap { display: none; }
+  .pipe-hint { display: none; }
+  @media (max-width: 720px) {
+    .pipe-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 6px 4px 0; }
+    .pipe-anim { width: 760px; max-width: none; }
+    .pipe-hint { display: block; margin: 6px 0 0; font-size: 0.82rem; color: var(--faint); text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pipe-wrap, .pipe-hint { display: none; }
     .pipe-static { display: block; }
   }
   .section-lead { max-width: 820px; margin: 0 auto 8px; }
@@ -457,6 +472,7 @@
 <g opacity="0"><text x="550" y="572" font-size="15" text-anchor="middle" font-weight="500" fill="#1f2328">6  GRPO moves the gazing policy toward the subsets that predict the expert action best.</text><animate attributeName="opacity" dur="15.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.6800;0.6967;0.9433;0.9600;1.0000" values="0.0;0.0;1.0;1.0;0.0;0.0"/></g>
 </svg>
       </div>
+      <p class="pipe-hint">Swipe sideways to see the whole figure.</p>
       <img class="pipe-static" src="assets/paper_pipeline.png" alt="Overview of TokenGazer: frozen DINOv2 encoder, gazing policy selecting K tokens, diffusion policy producing an action chunk; Stage 1 trains the gazing policy with GRPO against a frozen reward model.">
       <figcaption>
         Overview of TokenGazer. A frozen DINOv2 encoder turns the camera frames into N patch tokens.
